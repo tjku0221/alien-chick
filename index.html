@@ -162,7 +162,7 @@ input.txt{font:inherit;font-size:22px;width:100%;max-width:240px;border:4px soli
   <button class="plate" id="plate" aria-label="名字（大人長按可以進入設定）"><b id="nm">神祕的蛋</b><small id="stg">還沒孵化</small></button>
   <div class="grow"><span>成長</span><div class="bar"><i id="gbar" style="width:0"></i></div></div>
   <button class="chip mail" id="mail" aria-label="明信片"><svg viewBox="0 0 34 22"><rect x="2" y="2" width="30" height="18" rx="2" fill="#fff" stroke="#1b1410" stroke-width="3"/><path d="M3 4l14 9 14-9" fill="none" stroke="#1b1410" stroke-width="3"/></svg><span id="mailn">0</span></button>
-  <div class="chip" aria-label="電量"><svg viewBox="0 0 34 22"><rect x="2" y="3" width="26" height="16" rx="3" fill="#fff" stroke="#1b1410" stroke-width="3"/><rect x="29" y="8" width="3" height="6" fill="#1b1410"/><rect id="batf" x="5" y="6" width="20" height="10" fill="#7fc25a"/></svg><span id="bat">5:00</span></div>
+  <div class="chip" aria-label="電量"><svg viewBox="0 0 34 22"><rect x="2" y="3" width="26" height="16" rx="3" fill="#fff" stroke="#1b1410" stroke-width="3"/><rect x="29" y="8" width="3" height="6" fill="#1b1410"/><rect id="batf" x="5" y="6" width="20" height="10" fill="#7fc25a"/></svg><span id="bat">10:00</span></div>
   <button class="chip mute" id="mute" aria-label="聲音開關"><svg id="mutei" viewBox="0 0 34 22"></svg></button>
  </header>
 
@@ -232,9 +232,9 @@ const clamp=v=>Math.max(0,Math.min(100,v));
 const STAGES=['還沒孵化','獨眼寶寶','獨眼雞','外星使者'];
 const SCALE=[1,.66,.84,1];
 const NEXT=[0,50,150,Infinity];
-const def=()=>({stage:0,name:'',hunger:70,fun:70,clean:85,energy:85,sick:false,growth:0,sessGrowth:0,poops:0,candy:[],taps:0,used:0,restUntil:0,lastSeen:now(),cards:[],cfg:{play:5,rest:60},sleeping:false,mute:false});
+const def=()=>({stage:0,name:'',hunger:70,fun:70,clean:85,energy:85,sick:false,growth:0,sessGrowth:0,poops:0,candy:[],taps:0,used:0,restUntil:0,lastSeen:now(),cards:[],cfg:{play:10,rest:60},sleeping:false,mute:false});
 let S;
-try{S=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||'{}'));S.cfg=Object.assign({play:5,rest:60},S.cfg)}catch(e){S=def()}
+try{S=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||'{}'));S.cfg=Object.assign({play:10,rest:60},S.cfg)}catch(e){S=def()}
 let wiping=false;
 const save=()=>{if(wiping)return;S.lastSeen=now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
