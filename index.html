@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="外星雞">
+<meta name="theme-color" content="#e7e98f">
+<meta name="robots" content="noindex, nofollow">
+<title>獨眼外星雞</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  孩子的遊戲：ㄎㄧㄤ、熱鬧，但按鈕清楚
+   IDEA   小朋友的水墨水彩畫活過來，住進一台桃紅色的「飛碟蛋」掌上機
+   PICTURE 螢幕裡就是那隻獨眼雞本人（原畫去背），眼睛會跟著手指轉
+   COLOUR 畫裡的黃綠紙底、雞冠桃紅外殼、蛋黃色按鈕、毛筆黑線
+   TYPE   霞鶩文楷（手寫感）
+   LAYOUT 直拿：上排資訊、螢幕、六顆按鈕；橫拿：螢幕在左、按鈕在右 */
+:root{--ink:#1b1410;--paper:#fbf6e6;--shell:#f2819f;--shell-d:#d9567c;--yolk:#f3d54e;--leaf:#cfe08a;--sky:#bfe0e6;--night:#1e2954;--red:#e23d6d;--f:"LXGW WenKai TC","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden}
+html{touch-action:manipulation}
+body{font:17px/1.4 var(--f);color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background-color:#e7e98f;background-image:radial-gradient(circle,rgba(110,110,110,.28) 0 6px,transparent 7px),radial-gradient(60% 50% at 8% 95%,rgba(120,140,230,.55),transparent 70%),radial-gradient(50% 45% at 95% 5%,rgba(190,225,230,.8),transparent 70%),radial-gradient(40% 40% at 60% 60%,rgba(200,225,150,.6),transparent 70%);background-size:70px 70px,100% 100%,100% 100%,100% 100%;display:grid;place-items:center;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+button{font:inherit;color:inherit;cursor:pointer}
+.dev{position:relative;width:min(100%,960px);height:100%;max-height:1180px;display:grid;gap:10px;padding:58px clamp(16px,3vw,30px) 22px;grid-template-areas:"top" "met" "scr" "btn";grid-template-rows:auto auto minmax(0,1fr) auto}
+.shell{position:absolute;inset:30px 0 0;background:var(--shell);border:6px solid var(--ink);border-radius:56px 56px 72px 72px;filter:url(#rough);box-shadow:inset 0 -14px 0 var(--shell-d)}
+.ant{position:absolute;top:0;left:50%;width:150px;height:40px;transform:translateX(-50%)}
+.top{grid-area:top;position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.plate{display:flex;flex-direction:column;align-items:flex-start;background:var(--paper);border:4px solid var(--ink);border-radius:18px;padding:4px 14px;min-height:52px;justify-content:center}
+.plate b{font-size:22px;line-height:1.1}.plate small{font-size:14px}
+.grow{flex:1 1 140px;display:flex;flex-direction:column;gap:3px;font-size:14px;font-weight:700}
+.bar{height:14px;border:3px solid var(--ink);border-radius:9px;background:var(--paper);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--yolk);transition:width .6s}
+.bar.low i{background:var(--red)}
+.chip{display:flex;align-items:center;gap:6px;background:var(--paper);border:4px solid var(--ink);border-radius:16px;padding:4px 10px;min-height:48px;font-weight:700;white-space:nowrap}
+.chip svg{width:34px;height:22px}
+.mute,.mail{min-width:48px;justify-content:center}
+.met{grid-area:met;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.m{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:2px 6px;font-size:14px;font-weight:700}
+.m svg{grid-row:span 2;width:28px;height:28px}
+.scr{grid-area:scr;position:relative;border:6px solid var(--ink);border-radius:32px;overflow:hidden;background:var(--paper);box-shadow:inset 0 0 0 4px rgba(255,255,255,.5)}
+.scene{position:absolute;inset:0;background:radial-gradient(45% 40% at 85% 12%,rgba(243,213,78,.45),transparent 70%),radial-gradient(40% 35% at 10% 20%,rgba(191,224,230,.8),transparent 70%),radial-gradient(circle,rgba(120,120,120,.22) 0 5px,transparent 6px) 0 0/56px 56px,var(--paper);transition:background-color .8s}
+.ground{position:absolute;left:0;right:0;bottom:0;height:24%;width:100%}
+.stars{position:absolute;inset:0;opacity:0;transition:opacity .8s;background:radial-gradient(circle,#fff 0 1.6px,transparent 2.4px) 0 0/43px 37px,radial-gradient(circle,#ffe98a 0 2px,transparent 3px) 20px 11px/71px 59px}
+.scr.night .scene{background:var(--night)}
+.scr.night .stars{opacity:.9}
+.scr.night .pet img{opacity:.75}
+.petw{position:absolute;left:50%;bottom:9%;height:56%;aspect-ratio:251/457;transform:translateX(-50%);transition:transform 2.4s cubic-bezier(.5,0,.6,1),opacity 2.4s}
+.petw.up{transform:translate(-50%,-160%) scale(.4);opacity:0}
+.shadow{position:absolute;left:50%;bottom:-3%;width:110%;height:9%;transform:translateX(-50%);background:rgba(40,40,20,.22);border-radius:50%}
+.gr{position:absolute;inset:0;transform-origin:50% 100%;transition:transform 1s cubic-bezier(.3,1.6,.5,1)}
+.act{position:absolute;inset:0;transform-origin:50% 60%}
+.pet{position:absolute;inset:0}
+.pet img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .8s}
+.pet img.sick{filter:hue-rotate(55deg) saturate(.8)}
+.pet svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#eye{transform-box:fill-box;transform-origin:center;transition:transform .12s}
+#eye.blink{transform:scaleY(.12)}
+#eye.big{transform:scale(1.7)}
+#spiral{transform-box:fill-box;transform-origin:center;animation:spin 1s linear infinite}
+.egg{position:absolute;left:50%;bottom:9%;height:34%;aspect-ratio:262/269;transform:translateX(-50%);cursor:pointer}
+.egg img,.egg svg{position:absolute;inset:0;width:100%;height:100%}
+.poops{position:absolute;inset:0;pointer-events:none}
+.poop{position:absolute;bottom:6%;width:12%;max-width:72px;aspect-ratio:1;pointer-events:auto;cursor:pointer;background:none;border:0;padding:0}
+.poop::before{content:"";position:absolute;inset:-25%;border-radius:50%;background:radial-gradient(circle,rgba(190,150,255,.65),transparent 65%);animation:glow 1.6s ease-in-out infinite}
+.poop svg{position:relative;width:100%;height:100%}
+.poop.fly{animation:fly .9s ease-in forwards}
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fx>*{position:absolute}
+.bub{width:34px;height:34px;border-radius:50%;border:3px solid var(--ink);background:radial-gradient(circle at 30% 30%,#fff,rgba(191,224,230,.6));animation:rise 2.4s ease-out forwards}
+.z{font-weight:700;font-size:30px;color:#ffe98a;animation:zz 2.6s ease-out forwards}
+.say{position:absolute;left:50%;top:5%;transform:translateX(-50%) scale(.6);max-width:86%;background:#fff;border:4px solid var(--ink);border-radius:22px;padding:8px 16px;font-size:clamp(18px,2.6vw,24px);font-weight:700;text-align:center;opacity:0;transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1);text-wrap:balance;z-index:3}
+.say.on{opacity:1;transform:translateX(-50%) scale(1)}
+.btns{grid-area:btn;position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.b{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;font-weight:700;font-size:17px}
+.cap{width:clamp(58px,9vw,78px);aspect-ratio:1;border-radius:50%;background:var(--yolk);border:4px solid var(--ink);box-shadow:0 6px 0 var(--ink);display:grid;place-items:center;transition:transform .08s,box-shadow .08s}
+.cap svg{width:62%;height:62%}
+.b:active .cap{transform:translateY(6px);box-shadow:0 0 0 var(--ink)}
+.b:focus-visible .cap{outline:4px solid #fff;outline-offset:3px}
+.b:disabled{opacity:.38;cursor:default}
+.b:disabled .cap{transform:none;box-shadow:0 6px 0 var(--ink)}
+.b.on .cap{background:#bfa7ef}
+.ov{position:absolute;inset:0;display:none;place-items:center;padding:16px;z-index:5;background:rgba(27,20,16,.35)}
+.ov.on{display:grid}
+.card{background:var(--paper);border:5px solid var(--ink);border-radius:26px;padding:18px 20px;max-width:min(94%,460px);width:100%;text-align:center;box-shadow:0 8px 0 var(--ink);max-height:100%;overflow:auto}
+.card h2{margin:0 0 8px;font-size:clamp(24px,3.4vw,32px);line-height:1.1}
+.card p{margin:6px 0 12px}
+.pill{border:4px solid var(--ink);background:var(--yolk);border-radius:16px;padding:8px 20px;font-weight:700;font-size:19px;min-height:52px;box-shadow:0 4px 0 var(--ink)}
+.pill:active{transform:translateY(4px);box-shadow:none}
+.pill.alt{background:#fff}.pill.red{background:#ffb3c6}
+.pill.sel{background:#bfa7ef}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 12px}
+input.txt{font:inherit;font-size:22px;width:100%;max-width:240px;border:4px solid var(--ink);border-radius:14px;padding:8px 12px;text-align:center;background:#fff;-webkit-user-select:text;user-select:text}
+.tray{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);display:none;gap:10px;background:var(--paper);border:5px solid var(--ink);border-radius:24px;padding:10px 12px;box-shadow:0 6px 0 var(--ink);z-index:4;flex-wrap:wrap;justify-content:center;width:max-content;max-width:94%}
+.tray.on{display:flex}
+.food{display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:4px;font-size:15px;font-weight:700;min-width:70px}
+.food svg{width:56px;height:56px}
+.game{position:absolute;inset:0;display:none;z-index:4;background:linear-gradient(#1e2954,#3b4a86 70%,#6b7cc0);touch-action:none}
+.game.on{display:block}
+.ghud{position:absolute;top:10px;left:14px;right:14px;display:flex;justify-content:space-between;color:#fff;font-weight:700;font-size:22px}
+.gitem{position:absolute;width:13%;max-width:76px;aspect-ratio:1;left:0;top:0;will-change:transform}
+.gitem svg{width:100%;height:100%}
+.catch{position:absolute;bottom:3%;left:0;height:24%;aspect-ratio:251/457;will-change:transform}
+.catch img{width:100%;height:100%}
+.catch.stun{animation:jig .3s 3}
+.gtip{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);color:#fff;font-size:24px;font-weight:700;text-align:center;width:90%}
+.night-ov{background:var(--night);color:#fff}
+.night-ov .card{background:#2c3a72;color:#fff;border-color:#0e1430;box-shadow:0 8px 0 #0e1430}
+.ufo{width:min(220px,50%);display:block;margin:0 auto 6px}
+.cd{font-size:clamp(34px,6vw,52px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.pc{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:center;text-align:left;background:#fff;border:4px solid var(--ink);border-radius:16px;padding:10px;margin:8px 0}
+.pc svg{width:88px;height:88px}
+.pc b{font-size:20px}
+.list{max-height:52vh;overflow:auto}
+.jig{animation:jig .35s 2}.spin{animation:spin360 1.4s cubic-bezier(.5,0,.4,1)}.float{animation:float 2.4s ease-in-out}.chomp{animation:chomp .5s 2}.wig{animation:wig .25s 8}.walk{animation:walk 3s ease-in-out}.hop{animation:hop .5s 3}.spit{animation:spit .6s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spin360{to{transform:rotate(360deg)}}
+@keyframes jig{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes float{40%,60%{transform:translateY(-28%)}}
+@keyframes chomp{50%{transform:scale(1.08,.92)}}
+@keyframes wig{25%{transform:translateX(-4%)}75%{transform:translateX(4%)}}
+@keyframes walk{25%{transform:translateX(-70%) scaleX(-1)}50%{transform:translateX(0) scaleX(-1)}75%{transform:translateX(70%)}}
+@keyframes hop{50%{transform:translateY(-12%)}}
+@keyframes spit{30%{transform:rotate(-10deg) translateX(-4%)}}
+@keyframes glow{50%{opacity:.35}}
+@keyframes fly{to{transform:translate(30px,-900%) rotate(540deg) scale(.4);opacity:0}}
+@keyframes rise{from{opacity:1}to{transform:translateY(-360px) scale(1.4);opacity:0}}
+@keyframes zz{to{transform:translate(50px,-130px) scale(1.6);opacity:0}}
+@keyframes eggw{25%{transform:translateX(-50%) rotate(-9deg)}75%{transform:translateX(-50%) rotate(9deg)}}
+.egg.w{animation:eggw .35s}
+.flash{position:absolute;inset:0;background:#fff;z-index:6;pointer-events:none;animation:fl 1s forwards}
+@keyframes fl{from{opacity:1}to{opacity:0}}
+@media (orientation:landscape) and (min-width:700px){
+ .dev{grid-template-areas:"top top" "met btn" "scr btn";grid-template-columns:minmax(0,1fr) clamp(190px,22vw,240px);grid-template-rows:auto auto minmax(0,1fr)}
+ .btns{grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;row-gap:16px}
+}
+@media (max-width:560px){
+ .btns{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}
+ .met{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
+ .dev{padding-left:16px;padding-right:16px}
+ .grow{order:3;flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){.spin,.float,.walk,.jig,.wig,.hop{animation:none}#spiral{animation-duration:4s}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
+  <linearGradient id="rb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f48aa8"/><stop offset=".25" stop-color="#f6c85f"/><stop offset=".5" stop-color="#9fd67b"/><stop offset=".75" stop-color="#8cc6ea"/><stop offset="1" stop-color="#b79be8"/></linearGradient>
+ </defs>
+</svg>
+
+<main class="dev" id="dev">
+ <div class="shell"></div>
+ <svg class="ant" viewBox="0 0 150 40" aria-hidden="true"><g stroke="#1b1410" stroke-width="5" stroke-linecap="round" fill="none"><path d="M60 40 Q50 22 34 12"/><path d="M90 40 Q100 22 116 12"/></g><circle cx="30" cy="10" r="8" fill="#e23d6d" stroke="#1b1410" stroke-width="4"/><circle cx="120" cy="10" r="8" fill="#f3d54e" stroke="#1b1410" stroke-width="4"/></svg>
+
+ <header class="top">
+  <button class="plate" id="plate" aria-label="名字（大人長按可以進入設定）"><b id="nm">神祕的蛋</b><small id="stg">還沒孵化</small></button>
+  <div class="grow"><span>成長</span><div class="bar"><i id="gbar" style="width:0"></i></div></div>
+  <button class="chip mail" id="mail" aria-label="明信片"><svg viewBox="0 0 34 22"><rect x="2" y="2" width="30" height="18" rx="2" fill="#fff" stroke="#1b1410" stroke-width="3"/><path d="M3 4l14 9 14-9" fill="none" stroke="#1b1410" stroke-width="3"/></svg><span id="mailn">0</span></button>
+  <div class="chip" aria-label="電量"><svg viewBox="0 0 34 22"><rect x="2" y="3" width="26" height="16" rx="3" fill="#fff" stroke="#1b1410" stroke-width="3"/><rect x="29" y="8" width="3" height="6" fill="#1b1410"/><rect id="batf" x="5" y="6" width="20" height="10" fill="#7fc25a"/></svg><span id="bat">5:00</span></div>
+  <button class="chip mute" id="mute" aria-label="聲音開關"><svg id="mutei" viewBox="0 0 34 22"></svg></button>
+ </header>
+
+ <section class="met" aria-label="狀態">
+  <div class="m"><svg viewBox="0 0 28 28"><g stroke="#1b1410" stroke-width="3" stroke-linejoin="round"><rect x="7" y="3" width="14" height="6" rx="2" fill="#b9c0c8"/><path d="M11 9h6v12l-3 4-3-4z" fill="#d5dae0"/></g></svg><span>肚子</span><div class="bar" id="b-hunger"><i></i></div></div>
+  <div class="m"><svg viewBox="0 0 28 28"><path d="M14 2l3.5 7.5 8 1-6 5.5 1.6 8-7.1-4-7.1 4 1.6-8-6-5.5 8-1z" fill="#f3d54e" stroke="#1b1410" stroke-width="3" stroke-linejoin="round"/></svg><span>開心</span><div class="bar" id="b-fun"><i></i></div></div>
+  <div class="m"><svg viewBox="0 0 28 28"><g stroke="#1b1410" stroke-width="3"><circle cx="11" cy="15" r="8" fill="#bfe0e6"/><circle cx="21" cy="8" r="5" fill="#fff"/></g></svg><span>乾淨</span><div class="bar" id="b-clean"><i></i></div></div>
+  <div class="m"><svg viewBox="0 0 28 28"><path d="M16 2L5 16h8l-2 10 12-15h-8z" fill="#f2819f" stroke="#1b1410" stroke-width="3" stroke-linejoin="round"/></svg><span>精神</span><div class="bar" id="b-energy"><i></i></div></div>
+ </section>
+
+ <section class="scr" id="scr">
+  <div class="scene"><div class="stars"></div>
+   <svg class="ground" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q40 10 90 26 T190 22 T300 28 T400 18 V100 H0z" fill="#cfe08a"/><path d="M0 46 Q60 30 130 44 T260 40 T400 40 V100 H0z" fill="#b5d36c" opacity=".7"/></svg>
+  </div>
+  <div class="egg" id="egg" role="button" aria-label="蛋"><img src="img/egg.png" alt="" draggable="false"><svg viewBox="0 0 262 269"><path id="crack" d="M70 120 L100 100 L118 132 L146 96 L168 128 L196 108" fill="none" stroke="#1b1410" stroke-width="7" stroke-linejoin="round" stroke-dasharray="200" stroke-dashoffset="200"/></svg></div>
+  <div class="petw" id="petw" hidden>
+   <div class="shadow"></div>
+   <div class="gr" id="gr"><div class="act" id="act"><div class="pet" id="pet">
+    <img id="pimg" src="img/chick.png" alt="獨眼外星雞" draggable="false">
+    <svg viewBox="0 0 251 457" aria-hidden="true">
+     <g id="envoy" display="none"><ellipse cx="117" cy="-6" rx="62" ry="13" fill="none" stroke="#f3d54e" stroke-width="7"/><ellipse cx="117" cy="-6" rx="62" ry="13" fill="none" stroke="#1b1410" stroke-width="2"/><g stroke="#1b1410" stroke-width="5" stroke-linecap="round" fill="none"><path d="M96 24 Q84 -20 66 -40"/><path d="M140 24 Q152 -20 172 -40"/></g><circle cx="64" cy="-44" r="11" fill="#b79be8" stroke="#1b1410" stroke-width="4"/><circle cx="174" cy="-44" r="11" fill="#9fd67b" stroke="#1b1410" stroke-width="4"/></g>
+     <g id="eye">
+      <circle cx="117" cy="85" r="23" fill="#fbf6e6" stroke="#1b1410" stroke-width="4"/>
+      <g id="pupil"><circle cx="117" cy="85" r="10" fill="#1b1410"/><circle cx="113" cy="81" r="3.4" fill="#fff"/></g>
+      <path id="spiral" display="none" fill="none" stroke="#1b1410" stroke-width="3.5" stroke-linecap="round"/>
+      <path id="happy" display="none" d="M101 92 Q117 66 133 92" fill="none" stroke="#1b1410" stroke-width="6" stroke-linecap="round"/>
+      <path id="closed" display="none" d="M99 84 Q117 100 135 84" fill="none" stroke="#1b1410" stroke-width="6" stroke-linecap="round"/>
+     </g>
+     <path id="tear" display="none" d="M138 104 Q146 118 140 126 Q132 128 132 118 Q133 112 138 104z" fill="#8cc6ea" stroke="#1b1410" stroke-width="3"/>
+     <g id="thermo" display="none"><rect x="118" y="130" width="56" height="10" rx="5" fill="#fff" stroke="#1b1410" stroke-width="3" transform="rotate(-14 118 135)"/><circle cx="174" cy="122" r="7" fill="#e23d6d" stroke="#1b1410" stroke-width="3"/></g>
+    </svg>
+   </div></div></div>
+  </div>
+  <div class="poops" id="poops"></div>
+  <div class="fx" id="fx"></div>
+  <div class="say" id="say" aria-live="polite"></div>
+  <div class="tray" id="tray"></div>
+  <div class="game" id="game"><div class="ghud"><span id="gsc">接到 0</span><span id="gtm">30</span></div><div class="catch" id="catch"><img src="img/chick.png" alt="" draggable="false"></div><div class="gtip" id="gtip">手指左右滑，<br>接住掉下來的零食！<br>小心隕石和青菜</div></div>
+
+  <div class="ov" id="ov-name"><div class="card"><h2>孵出來了！</h2><p>幫這隻獨眼外星雞取個名字吧</p><input class="txt" id="nmin" maxlength="6" placeholder="咕嚕" autocomplete="off"><div class="row" style="margin-top:12px"><button class="pill" id="nmok">就叫這個</button></div></div></div>
+  <div class="ov night-ov" id="ov-charge"><div class="card">
+   <svg class="ufo" viewBox="0 0 220 150" aria-hidden="true"><path d="M70 70 L30 150 H190 L150 70z" fill="#f3d54e" opacity=".35"/><ellipse cx="110" cy="62" rx="96" ry="26" fill="#c5ccd6" stroke="#0e1430" stroke-width="6"/><path d="M62 56 Q110 -6 158 56" fill="#bfe0e6" stroke="#0e1430" stroke-width="6"/><circle cx="60" cy="66" r="7" fill="#e23d6d"/><circle cx="110" cy="72" r="7" fill="#f3d54e"/><circle cx="160" cy="66" r="7" fill="#9fd67b"/></svg>
+   <h2 id="chT">回母艦充電中</h2><p id="chP">今天玩夠囉！讓牠休息一下，你也去喝口水、動一動。</p><div class="cd" id="chCd">60:00</div><p id="chSub" style="margin-top:4px">之後才會回來</p><div class="row"><button class="pill" id="chBack" hidden>牠充好電了！叫牠回來</button></div></div></div>
+  <div class="ov" id="ov-card"><div class="card"><h2 id="pcT">寄來一張明信片！</h2><div id="pcBox"></div><div class="row"><button class="pill" id="pcOk">好好笑</button></div></div></div>
+  <div class="ov" id="ov-mail"><div class="card"><h2>明信片收藏</h2><div class="list" id="mailList"></div><div class="row"><button class="pill" id="mailOk">關起來</button></div></div></div>
+  <div class="ov" id="ov-res"><div class="card"><h2 id="resT">接到 0 個！</h2><p id="resP"></p><div class="row"><button class="pill" id="resOk">好耶</button></div></div></div>
+  <div class="ov" id="ov-parent"><div class="card" id="parentBox"></div></div>
+ </section>
+
+ <nav class="btns" id="btns">
+  <button class="b" data-a="feed"><span class="cap"><svg viewBox="0 0 48 48"><g stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="15" y="4" width="18" height="9" rx="3" fill="#b9c0c8"/><path d="M19 13h10v22l-5 7-5-7z" fill="#d5dae0"/><path d="M19 20l10-3M19 27l10-3" fill="none"/></g></svg></span>餵食</button>
+  <button class="b" data-a="play"><span class="cap"><svg viewBox="0 0 48 48"><g stroke="#1b1410" stroke-width="4"><circle cx="24" cy="24" r="17" fill="#f2819f"/><path d="M8 20 Q24 30 40 20" fill="none"/><path d="M10 31 Q24 40 38 31" fill="none"/></g></svg></span>玩耍</button>
+  <button class="b" data-a="bath"><span class="cap"><svg viewBox="0 0 48 48"><g stroke="#1b1410" stroke-width="4"><circle cx="18" cy="28" r="12" fill="#bfe0e6"/><circle cx="34" cy="16" r="8" fill="#fff"/><circle cx="36" cy="36" r="5" fill="#fff"/></g></svg></span>洗澡</button>
+  <button class="b" data-a="clean"><span class="cap"><svg viewBox="0 0 48 48"><g stroke="#1b1410" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M34 4 L22 26" fill="none"/><path d="M14 24 L30 30 L26 44 L6 38z" fill="#f3d54e"/><path d="M12 38l4-8M18 41l3-8" fill="none"/></g></svg></span>清便便</button>
+  <button class="b" data-a="sleep" id="bsleep"><span class="cap"><svg viewBox="0 0 48 48"><path d="M30 6 A18 18 0 1 0 42 30 A14 14 0 0 1 30 6z" fill="#f3d54e" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/></svg></span><span id="lsleep">睡覺</span></button>
+  <button class="b" data-a="doc"><span class="cap"><svg viewBox="0 0 48 48"><g stroke="#1b1410" stroke-width="4" stroke-linejoin="round"><rect x="17" y="4" width="14" height="8" fill="#e23d6d"/><path d="M12 12h24v28a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z" fill="#b6e3a0"/><path d="M18 28h12M24 22v12" fill="none" stroke-linecap="round"/></g></svg></span>看醫生</button>
+ </nav>
+</main>
+
+<script>
+{
+const $=s=>document.getElementById(s);
+const KEY='alienChick.v1';
+const now=()=>Date.now();
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const clamp=v=>Math.max(0,Math.min(100,v));
+const STAGES=['還沒孵化','獨眼寶寶','獨眼雞','外星使者'];
+const SCALE=[1,.66,.84,1];
+const NEXT=[0,50,150,Infinity];
+const def=()=>({stage:0,name:'',hunger:70,fun:70,clean:85,energy:85,sick:false,growth:0,sessGrowth:0,poops:0,candy:[],taps:0,used:0,restUntil:0,lastSeen:now(),cards:[],cfg:{play:5,rest:60},sleeping:false,mute:false});
+let S;
+try{S=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||'{}'));S.cfg=Object.assign({play:5,rest:60},S.cfg)}catch(e){S=def()}
+let wiping=false;
+const save=()=>{if(wiping)return;S.lastSeen=now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- 物件圖 ---------- */
+const K='stroke="#1b1410" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+const ART={
+ screw:`<svg viewBox="0 0 60 60"><g ${K}><rect x="16" y="6" width="28" height="12" rx="4" fill="#b9c0c8"/><path d="M24 18h12v28l-6 8-6-8z" fill="#d5dae0"/><path d="M24 26l12-4M24 34l12-4M24 42l10-3" fill="none"/></g></svg>`,
+ jelly:`<svg viewBox="0 0 60 60"><g ${K}><path d="M8 48 Q8 12 30 12 Q52 12 52 48z" fill="url(#rb)"/><path d="M6 48h48" fill="none"/></g><circle cx="22" cy="24" r="4" fill="#fff" opacity=".8"/></svg>`,
+ star:`<svg viewBox="0 0 60 60"><path d="M30 5l7.5 15.5 17 2.3-12.4 11.8 3 16.9L30 43.4 14.9 51.5l3-16.9L5.5 22.8l17-2.3z" fill="#f3d54e" ${K}/></svg>`,
+ veg:`<svg viewBox="0 0 60 60"><g ${K}><path d="M25 34h10v20H25z" fill="#b6e3a0"/><circle cx="19" cy="28" r="10" fill="#5fae4b"/><circle cx="41" cy="28" r="10" fill="#5fae4b"/><circle cx="30" cy="18" r="12" fill="#6dbb55"/></g></svg>`,
+ rock:`<svg viewBox="0 0 60 60"><g ${K}><path d="M9 34 Q7 14 26 10 Q47 6 53 28 Q57 47 36 53 Q13 55 9 34z" fill="#9b7a5c"/><circle cx="24" cy="28" r="5" fill="#7a5c44"/><circle cx="39" cy="39" r="4" fill="#7a5c44"/></g></svg>`,
+ poop:`<svg viewBox="0 0 60 60"><g ${K}><circle cx="30" cy="30" r="15" fill="#a98be0"/><circle cx="25" cy="26" r="3.5" fill="#8a6cc8" stroke-width="2"/><path d="M4 36 Q30 48 56 30" fill="none" stroke="#f3d54e" stroke-width="5"/></g></svg>`,
+ ufo:`<svg viewBox="0 0 60 60"><g ${K}><path d="M18 32 Q30 8 42 32" fill="#bfe0e6"/><ellipse cx="30" cy="34" rx="26" ry="9" fill="#c5ccd6"/></g><circle cx="18" cy="35" r="3" fill="#e23d6d"/><circle cx="30" cy="38" r="3" fill="#f3d54e"/><circle cx="42" cy="35" r="3" fill="#9fd67b"/></svg>`,
+ med:`<svg viewBox="0 0 60 60"><g ${K}><rect x="22" y="6" width="16" height="10" fill="#e23d6d"/><path d="M16 16h28v32a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4z" fill="#b6e3a0"/><path d="M24 34h12M30 28v12" fill="none"/></g></svg>`
+};
+const FOODS=[['screw','螺絲釘'],['jelly','彩虹果凍'],['star','星星糖'],['veg','青菜']];
+
+/* ---------- 聲音 ---------- */
+let ac=null;
+const au=()=>{try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}};
+const tone=(f,d=.12,type='square',f2=0,vol=.05,delay=0)=>{if(S.mute||!ac)return;try{const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.03)}catch(e){}};
+const sfx={
+ talk(){const n=3+Math.floor(Math.random()*3);for(let i=0;i<n;i++)tone(380+Math.random()*700,.07,'square',0,.035,i*.09)},
+ chomp(){tone(190,.08,'sawtooth',90,.05);tone(170,.08,'sawtooth',80,.05,.14)},
+ spit(){tone(900,.3,'sawtooth',120,.05)},
+ whoosh(){tone(250,.45,'sine',1500,.07)},
+ pop(){tone(700+Math.random()*500,.05,'sine',1700,.05)},
+ ding(){tone(1046,.1,'triangle',0,.06);tone(1568,.14,'triangle',0,.05,.07)},
+ bonk(){tone(130,.22,'square',60,.06)},
+ up(){[523,659,784,1046,1318].forEach((f,i)=>tone(f,.16,'triangle',0,.06,i*.11))},
+ sad(){tone(520,.4,'sine',240,.06)},
+ crack(){tone(1400,.04,'square',400,.05)}
+};
+
+/* ---------- 畫面 ---------- */
+const scr=$('scr'),petw=$('petw'),act=$('act'),eye=$('eye'),pupil=$('pupil'),say=$('say'),fx=$('fx');
+let sayT=0;
+function talk(t,ms=2800){say.textContent=t;say.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>say.classList.remove('on'),ms);sfx.talk()}
+function anim(c,ms){act.classList.remove('jig','spin','float','chomp','wig','walk','hop','spit');void act.offsetWidth;act.classList.add(c);setTimeout(()=>act.classList.remove(c),ms)}
+(()=>{let d='';for(let a=0;a<=Math.PI*6;a+=.25){const r=1+a*.9;d+=(d?'L':'M')+(117+Math.cos(a)*r).toFixed(1)+' '+(85+Math.sin(a)*r).toFixed(1)}$('spiral').setAttribute('d',d)})();
+let face='',dizzyUntil=0,happyUntil=0;
+function setFace(){
+ const f=S.sleeping?'closed':(S.sick||now()<dizzyUntil)?'spiral':now()<happyUntil?'happy':'open';
+ $('tear').setAttribute('display',f==='open'&&(S.hunger<25||S.fun<25)?'inline':'none');
+ if(f===face)return;face=f;
+ pupil.setAttribute('display',f==='open'?'inline':'none');
+ for(const k of['spiral','happy','closed'])$(k).setAttribute('display',f===k?'inline':'none');
+}
+function mood(){
+ setFace();
+ $('thermo').setAttribute('display',S.sick?'inline':'none');
+ $('pimg').classList.toggle('sick',S.sick);
+ $('envoy').setAttribute('display',S.stage===3?'inline':'none');
+}
+function look(dx,dy){const l=Math.hypot(dx,dy)||1,k=Math.min(9,l)/l;pupil.setAttribute('transform',`translate(${(dx*k).toFixed(1)} ${(dy*k).toFixed(1)})`)}
+let lastPtr=0;
+document.addEventListener('pointermove',e=>{if(face!=='open'||petw.hidden)return;const r=eye.getBoundingClientRect();lastPtr=now();look((e.clientX-(r.left+r.width/2))/8,(e.clientY-(r.top+r.height/2))/8)});
+setInterval(()=>{if(now()-lastPtr>2500)look((Math.random()-.5)*18,(Math.random()-.5)*14)},2200);
+(function blink(){setTimeout(()=>{if(face==='open'){eye.classList.add('blink');setTimeout(()=>eye.classList.remove('blink'),140)}blink()},2500+Math.random()*3500)})();
+
+function bars(){
+ for(const k of['hunger','fun','clean','energy']){const b=$('b-'+k);b.firstElementChild.style.width=Math.round(S[k])+'%';b.classList.toggle('low',S[k]<25)}
+ const lo=S.stage?NEXT[S.stage-1]||0:0,hi=NEXT[S.stage];
+ $('gbar').style.width=(S.stage===0?0:S.stage===3?100:Math.min(100,(S.growth-lo)/(hi-lo)*100))+'%';
+ $('nm').textContent=S.stage?S.name:'神祕的蛋';$('stg').textContent=STAGES[S.stage];
+ $('mailn').textContent=S.cards.length;
+ const left=Math.max(0,S.cfg.play*60000-S.used),sec=Math.ceil(left/1000);
+ $('bat').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+ const p=left/(S.cfg.play*60000);$('batf').setAttribute('width',Math.max(0,20*p));$('batf').setAttribute('fill',p<.25?'#e23d6d':'#7fc25a');
+ $('mutei').innerHTML=`<path d="M4 8h6l7-5v16l-7-5H4z" fill="#f3d54e" stroke="#1b1410" stroke-width="2.5" stroke-linejoin="round"/>`+(S.mute?'<path d="M22 6l9 10M31 6l-9 10" stroke="#e23d6d" stroke-width="3" stroke-linecap="round"/>':'<path d="M21 7q4 4 0 8M25 4q7 7 0 14" fill="none" stroke="#1b1410" stroke-width="2.5" stroke-linecap="round"/>');
+ $('lsleep').textContent=S.sleeping?'起床':'睡覺';$('bsleep').classList.toggle('on',S.sleeping);
+ scr.classList.toggle('night',S.sleeping);
+ $('gr').style.transform=`scale(${SCALE[S.stage]})`;
+ const busy=charging()||gameOn||S.stage===0||!!document.querySelector('.ov.on');
+ for(const b of document.querySelectorAll('.b'))b.disabled=busy||(S.sleeping&&b.dataset.a!=='sleep');
+ mood();
+}
+function renderPoops(){
+ const P=[18,72,34,84,8];const box=$('poops');
+ box.innerHTML=Array.from({length:S.poops},(_,i)=>`<button class="poop" style="left:${P[i]}%" aria-label="便便星球">${ART.poop}</button>`).join('');
+}
+
+/* ---------- 時間與狀態 ---------- */
+function decay(ms,away){
+ const m=ms/60000,prev={hunger:S.hunger,fun:S.fun,clean:S.clean};
+ S.hunger-=.25*m;S.fun-=.2*m;S.clean-=.1*m;
+ if(away){S.energy+=1*m;S.sleeping=false;for(const k in prev)S[k]=Math.max(S[k],Math.min(prev[k],40));
+  if(m>120&&S.poops<1)S.poops=1}
+ else S.energy+=S.sleeping?20*m:-.35*m;
+ for(const k of['hunger','fun','clean','energy'])S[k]=clamp(S[k]);
+}
+function grow(n){
+ if(S.stage===0||S.stage===3)return;
+ n=Math.max(0,Math.min(n,30-S.sessGrowth));S.sessGrowth+=n;S.growth+=n;
+ if(S.growth>=NEXT[S.stage]){S.stage++;evolve()}
+}
+function evolve(){const f=document.createElement('div');f.className='flash';scr.appendChild(f);setTimeout(()=>f.remove(),1000);sfx.up();anim('hop',1500);happyUntil=now()+3000;setTimeout(()=>talk(`我進化成「${STAGES[S.stage]}」了！嗶嗶嗶！`,3600),400);bars()}
+const charging=()=>now()<S.restUntil||(S.restUntil>0&&!$('chBack').hidden);
+let gameOn=false,pendingCharge=false;
+
+function startCharge(){
+ if(gameOn||$('ov-name').classList.contains('on')){pendingCharge=true;return}
+ pendingCharge=false;closeTray();S.sleeping=false;S.restUntil=now()+S.cfg.rest*60000;save();
+ talk('電量用完了…我要回母艦充電，掰掰！',3000);bars();
+ setTimeout(()=>{sfx.whoosh();petw.classList.add('up')},1200);
+ setTimeout(()=>{$('ov-charge').classList.add('on');chargeUI()},3600);
+}
+function chargeUI(){
+ const left=S.restUntil-now();
+ if(left>0){const s=Math.ceil(left/1000),h=Math.floor(s/3600),mm=Math.floor(s%3600/60),ss=s%60;$('chCd').textContent=(h?h+':'+String(mm).padStart(2,'0'):mm)+':'+String(ss).padStart(2,'0');$('chT').textContent='回母艦充電中';$('chSub').hidden=false;$('chP').hidden=false;$('chBack').hidden=true}
+ else{$('chCd').textContent='充飽了';$('chT').textContent=(S.name||'牠')+'回來了';$('chSub').hidden=true;$('chP').hidden=true;$('chBack').hidden=false}
+}
+function backFromCharge(){
+ S.restUntil=0;S.used=0;S.sessGrowth=0;$('chBack').hidden=true;$('ov-charge').classList.remove('on');save();
+ petw.classList.remove('up');sfx.whoosh();setTimeout(()=>{happyUntil=now()+2500;talk('充飽電了！我回來囉，嗶～',3000);bars()},2400);bars();
+}
+$('chBack').onclick=backFromCharge;
+
+let poopT=0,idleT=0,warnT=0;
+function tick(){
+ if(document.hidden)return;
+ if(S.restUntil){if($('ov-charge').classList.contains('on'))chargeUI();bars();return}
+ if(S.stage>0)decay(1000,false);
+ if(S.stage>0)S.used+=1000;
+ const left=S.cfg.play*60000-S.used;
+ if(S.stage>0&&left<=60000&&left>59000)talk('電量快沒了，再陪我一下下就要回母艦囉',3400);
+ if(S.stage>0&&left<=0&&!pendingCharge){startCharge();return}
+ if(pendingCharge&&!gameOn)startCharge();
+ if(S.stage>0&&!S.sleeping&&!gameOn&&!document.querySelector('.ov.on')){
+  if(++poopT>=75){poopT=0;addPoop()}
+  if(--idleT<=0){idleT=14+Math.floor(Math.random()*12);idle()}
+  if(++warnT>=22){warnT=0;complain()}
+ }
+ if(S.sleeping&&Math.random()<.5)zz();
+ if(S.sleeping&&S.energy>=100){S.sleeping=false;talk('睡飽了！精神百倍，嗶！');happyUntil=now()+2000}
+ if(S.used%5000<1000)save();
+ bars();
+}
+function addPoop(){if(S.poops>=5)return;S.poops++;S.clean=clamp(S.clean-12);renderPoops();sfx.pop();talk(rnd(['噗～生了一顆小星球','（若無其事地看別的地方）','那顆會發光的不是我的喔']));if(S.clean<25&&!S.sick&&S.poops>=3){S.sick=true;setTimeout(()=>talk('太髒了…我眼睛好暈…要看醫生',3200),3000)}}
+function complain(){
+ if(S.sick)return talk(rnd(['頭好暈…帶我去看醫生','嗶…嗶…（虛弱的電波）']));
+ if(S.hunger<25)return talk(rnd(['咕嚕咕嚕…肚子餓，想吃螺絲釘','餓到眼睛都變小了']));
+ if(S.clean<30)return talk('身上黏黏的，想洗泡泡澡');
+ if(S.energy<20)return talk('好睏…想睡覺…');
+ if(S.fun<25)return talk('好無聊～陪我玩嘛');
+}
+const IDLE=[
+ ()=>{anim('spin',1500);talk('（頭轉了一整圈）')},
+ ()=>{anim('float',2500);talk('反重力測試中…嗶')},
+ ()=>talk(rnd(['嗶嗶，母艦母艦，地球的蟲很好吃，完畢。','咕嚕比比！（外星話：你好）','咕咕…咕？嗶嗶嗶！學雞叫失敗','我其實有兩隻眼睛，另一隻在放假','今天的天線收到：晚餐吃螺絲'])),
+ ()=>{eye.classList.add('big');setTimeout(()=>eye.classList.remove('big'),1500);talk('盯————')},
+ ()=>{talk('哈…哈…哈啾！');setTimeout(()=>{const u=document.createElement('div');u.style.cssText='width:56px;height:56px;left:50%;top:45%';u.innerHTML=ART.ufo;fx.appendChild(u);u.animate([{transform:'translate(0,0)'},{transform:'translate(420px,-260px) rotate(30deg)'}],{duration:1400,easing:'ease-in'}).onfinish=()=>u.remove();sfx.whoosh()},700)},
+ ()=>{anim('walk',3000);talk('太空漫步～')},
+ ()=>{anim('hop',1500);talk(rnd(['跳跳跳！','我是彈跳外星雞']))}
+];
+function idle(){if(S.sick)return complain();rnd(IDLE)()}
+function zz(){const z=document.createElement('div');z.className='z';z.textContent='Z';const r=petw.getBoundingClientRect(),s=scr.getBoundingClientRect();z.style.left=(r.left-s.left+r.width*.6)+'px';z.style.top=(r.top-s.top+r.height*.1)+'px';fx.appendChild(z);setTimeout(()=>z.remove(),2600)}
+
+/* ---------- 動作 ---------- */
+let lock=0;
+const A={
+ feed(){if(S.sick)return talk('肚子不舒服，吃不下…先看醫生');openTray()},
+ play(){if(S.sick)return talk('頭好暈，玩不動…');if(S.energy<20)return talk('好睏…先讓我睡覺嘛');startGame()},
+ bath(){
+  if(S.clean>=95)return talk('我已經亮晶晶了啦～');
+  const s=scr.getBoundingClientRect();
+  for(let i=0;i<16;i++){const b=document.createElement('div');b.className='bub';b.style.left=(15+Math.random()*70)+'%';b.style.top=(55+Math.random()*35)+'%';b.style.animationDelay=(i*.08)+'s';const sz=22+Math.random()*30;b.style.width=b.style.height=sz+'px';fx.appendChild(b);setTimeout(()=>{sfx.pop();b.remove()},2400+i*80)}
+  anim('wig',2000);S.clean=100;S.fun=clamp(S.fun+5);grow(3);happyUntil=now()+2500;talk(rnd(['泡泡！泡泡！嘰嘰嘰','洗到變成香香外星雞']));bars()
+ },
+ clean(){
+  if(!S.poops)return talk('沒有便便星球啦，乾乾淨淨');
+  const n=S.poops;for(const p of document.querySelectorAll('.poop'))p.classList.add('fly');sfx.whoosh();
+  setTimeout(()=>{S.poops=0;renderPoops()},900);S.clean=clamp(S.clean+10*n);grow(2*n);talk('咻～送回太空！');bars()
+ },
+ sleep(){S.sleeping=!S.sleeping;closeTray();if(S.sleeping){talk('晚安…呼嚕嗶…',2000)}else{talk(S.energy<60?'還沒睡飽啦…好啦起床':'早安！嗶嗶！');happyUntil=now()+1500}face='';bars()},
+ doc(){
+  if(!S.sick){anim('jig',800);return talk('我沒生病啦！醫生叔叔說我眼睛很大')}
+  const m=document.createElement('div');m.style.cssText='width:64px;height:64px;left:8%;top:40%';m.innerHTML=ART.med;fx.appendChild(m);
+  const t=mouthAt();m.animate([{transform:'translate(0,0)'},{transform:`translate(${t.x-m.offsetLeft-32}px,${t.y-m.offsetTop-32}px) scale(.5)`}],{duration:700,easing:'ease-in'}).onfinish=()=>{m.remove();S.sick=false;S.candy=[];sfx.up();anim('hop',1500);happyUntil=now()+2500;talk('外星藥水…好苦！但是眼睛不暈了');grow(3);bars()}
+ }
+};
+for(const b of document.querySelectorAll('.b'))b.addEventListener('click',()=>{if(now()<lock)return;lock=now()+500;au();if(b.dataset.a!=='feed')closeTray();A[b.dataset.a]()});
+
+function mouthAt(){const r=$('pet').getBoundingClientRect(),s=scr.getBoundingClientRect();return{x:r.left-s.left+r.width*120/251,y:r.top-s.top+r.height*140/457}}
+const tray=$('tray');
+tray.innerHTML=FOODS.map(([k,n])=>`<button class="food" data-f="${k}">${ART[k]}${n}</button>`).join('')+`<button class="food" data-f="x"><svg viewBox="0 0 60 60"><path d="M18 18l24 24M42 18L18 42" stroke="#1b1410" stroke-width="6" stroke-linecap="round"/></svg>不吃了</button>`;
+function openTray(){tray.classList.add('on')}
+function closeTray(){tray.classList.remove('on')}
+tray.addEventListener('click',e=>{const b=e.target.closest('.food');if(!b)return;au();closeTray();if(b.dataset.f!=='x')eat(b.dataset.f,b)});
+function eat(k,btn){
+ if(k==='star'&&S.hunger>=95)talk('甜點是另一個胃！',1200);
+ if(k!=='veg'&&k!=='star'&&S.hunger>=95){anim('jig',800);return talk('吃不下了…嗝～（噴出一個小泡泡）')}
+ const f=document.createElement('div');f.style.cssText='width:58px;height:58px;left:50%;bottom:12%';f.innerHTML=ART[k];fx.appendChild(f);
+ const t=mouthAt();
+ f.animate([{transform:'translate(-50%,0) scale(1)'},{transform:`translate(${t.x-f.offsetLeft-29}px,${t.y-f.offsetTop-29}px) scale(.45)`}],{duration:650,easing:'cubic-bezier(.4,-.4,.6,1)'}).onfinish=()=>{
+  f.remove();
+  if(k==='veg'){anim('spit',600);sfx.spit();const v=document.createElement('div');v.style.cssText=`width:50px;height:50px;left:${t.x}px;top:${t.y}px`;v.innerHTML=ART.veg;fx.appendChild(v);v.animate([{transform:'translate(0,0) rotate(0)'},{transform:'translate(-300px,-120px) rotate(-540deg)'}],{duration:900,easing:'ease-out'}).onfinish=()=>v.remove();S.fun=clamp(S.fun+4);bars();return talk(rnd(['噗——！地球食物好可怕','這是什麼綠綠的…呸呸呸','青菜是外星雞的天敵！']))}
+  anim('chomp',1000);sfx.chomp();
+  if(k==='screw'){S.hunger=clamp(S.hunger+25);grow(3);talk(rnd(['喀滋喀滋！金屬口味最讚','螺絲釘配機油，人間美味']))}
+  if(k==='jelly'){S.hunger=clamp(S.hunger+15);S.fun=clamp(S.fun+8);grow(3);happyUntil=now()+2000;talk('彩虹果凍！吃完眼睛變七彩的')}
+  if(k==='star'){S.hunger=clamp(S.hunger+5);S.fun=clamp(S.fun+12);S.candy=S.candy.filter(t=>now()-t<120000);S.candy.push(now());
+   if(S.candy.length>=3){S.sick=true;sfx.sad();talk('糖吃太多…肚子在轉圈圈…要看醫生',3400)}else{grow(1);happyUntil=now()+2000;talk(S.candy.length===2?'好甜！不過再吃會肚子痛喔':'星星糖！甜到眼睛冒星星')}}
+  bars();
+ };
+}
+
+/* 摸牠 */
+petw.addEventListener('pointerdown',e=>{
+ if(S.sleeping||gameOn||charging())return;au();
+ const r=eye.getBoundingClientRect(),d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));
+ if(d<r.width*.9){dizzyUntil=now()+2200;face='';setFace();anim('jig',800);talk(rnd(['眼～花～了～','不要戳我的眼睛啦！','哎呀！看到好多星星']));setTimeout(()=>{face='';setFace()},2300)}
+ else{anim('wig',1000);happyUntil=now()+1500;S.fun=clamp(S.fun+2);talk(rnd(['嘻嘻嘻好癢嗶','咕嚕咕嚕（開心的電波）','再摸一下～']));bars()}
+});
+$('poops').addEventListener('click',e=>{const p=e.target.closest('.poop');if(!p)return;au();p.classList.add('fly');sfx.whoosh();S.clean=clamp(S.clean+10);grow(2);setTimeout(()=>{S.poops=Math.max(0,S.poops-1);renderPoops();bars()},900);talk('咻～')});
+
+/* ---------- 蛋 ---------- */
+const egg=$('egg');
+egg.addEventListener('pointerdown',()=>{
+ if(S.stage)return;au();S.taps++;egg.classList.remove('w');void egg.offsetWidth;egg.classList.add('w');sfx.crack();
+ $('crack').setAttribute('stroke-dashoffset',Math.max(0,200-S.taps*25));
+ if(S.taps<8){talk(rnd(['（蛋裡傳來：嗶？）','（喀、喀…）','（裡面有東西在轉）','再敲一下！']),1500);return}
+ const f=document.createElement('div');f.className='flash';scr.appendChild(f);setTimeout(()=>f.remove(),1000);sfx.up();
+ S.stage=1;S.growth=0;egg.hidden=true;petw.hidden=false;anim('hop',1500);happyUntil=now()+3000;save();bars();
+ setTimeout(()=>{$('ov-name').classList.add('on');bars()},1300);
+});
+$('nmok').onclick=()=>{S.name=($('nmin').value.trim()||'咕嚕').slice(0,6);$('ov-name').classList.remove('on');save();bars();talk(`我是${S.name}！從獨眼星掉下來的，請多指教，嗶！`,3600)};
+
+/* ---------- 小遊戲：接零食 ---------- */
+const game=$('game'),cat=$('catch');
+let G=null;
+function startGame(){
+ closeTray();gameOn=true;game.classList.add('on');bars();
+ G={items:[],score:0,t:30000,px:.5,tx:.5,next:900,stun:0,last:0,started:false};
+ $('gsc').textContent='接到 0';$('gtm').textContent='30';$('gtip').hidden=false;
+ setTimeout(()=>{if(!G)return;$('gtip').hidden=true;G.started=true;G.last=performance.now();requestAnimationFrame(loop)},1800);
+ placeCatch();
+}
+function setT(e){if(!G)return;const r=game.getBoundingClientRect();G.tx=Math.max(.06,Math.min(.94,(e.clientX-r.left)/r.width))}
+game.addEventListener('pointerdown',setT);game.addEventListener('pointermove',setT);
+function placeCatch(){const W=game.clientWidth;cat.style.transform=`translateX(${G.px*W-cat.offsetWidth/2}px)`}
+const KINDS=[['star',.3],['screw',.25],['jelly',.15],['veg',.15],['rock',.15]];
+function pick(){let r=Math.random();for(const[k,p]of KINDS){if((r-=p)<0)return k}return'star'}
+function loop(ts){
+ if(!G||!G.started)return;
+ const dt=Math.min(50,ts-G.last);G.last=ts;G.t-=dt;
+ const W=game.clientWidth,H=game.clientHeight;
+ if(G.stun>0)G.stun-=dt;else G.px+=(G.tx-G.px)*Math.min(1,dt*.012);
+ placeCatch();
+ if((G.next-=dt)<=0){G.next=Math.max(380,820-(30000-G.t)/60);const k=pick(),el=document.createElement('div');el.className='gitem';el.innerHTML=ART[k];game.appendChild(el);G.items.push({k,el,x:.08+Math.random()*.84,y:-.12,v:(.00028+Math.random()*.00018)*(k==='rock'?1.25:1)})}
+ const cw=cat.offsetWidth,ct=H-cat.offsetHeight-H*.03,cx=G.px*W;
+ for(const it of G.items){
+  it.y+=it.v*dt;const sz=it.el.offsetWidth,ix=it.x*W,iy=it.y*H;
+  it.el.style.transform=`translate(${ix-sz/2}px,${iy}px) rotate(${iy/3}deg)`;
+  if(!it.done&&iy+sz>ct+sz*.2&&iy<ct+cat.offsetHeight*.5&&Math.abs(ix-cx)<cw*.7+sz*.3){
+   it.done=true;it.el.remove();
+   if(it.k==='rock'){G.stun=900;cat.classList.remove('stun');void cat.offsetWidth;cat.classList.add('stun');sfx.bonk()}
+   else if(it.k==='veg'){G.score=Math.max(0,G.score-1);sfx.spit()}
+   else{G.score+=it.k==='jelly'?2:1;sfx.ding()}
+   $('gsc').textContent='接到 '+G.score;
+  }
+  if(iy>H){it.done=true;it.el.remove()}
+ }
+ G.items=G.items.filter(i=>!i.done);
+ $('gtm').textContent=Math.max(0,Math.ceil(G.t/1000));
+ if(G.t<=0)return endGame();
+ requestAnimationFrame(loop);
+}
+function endGame(){
+ const sc=G.score;for(const i of G.items)i.el.remove();G=null;
+ S.fun=clamp(S.fun+Math.min(40,10+sc*3));S.energy=clamp(S.energy-12);S.hunger=clamp(S.hunger-6);grow(Math.min(8,2+Math.ceil(sc/3)));
+ $('resT').textContent=`接到 ${sc} 個！`;
+ $('resP').textContent=sc>=20?'太強了！你是銀河接零食冠軍':sc>=10?'好厲害！外星雞吃得好飽':sc>=1?'不錯喔！下次再多接幾個':'一個都沒接到…外星雞在旁邊偷笑';
+ $('ov-res').classList.add('on');sfx.up();
+}
+$('resOk').onclick=()=>{$('ov-res').classList.remove('on');game.classList.remove('on');gameOn=false;happyUntil=now()+2500;talk('好好玩！嗶嗶嗶！');bars()};
+
+/* ---------- 明信片 ---------- */
+const PLANETS=[
+ ['布丁星','#f6c85f','那裡的雲是布丁做的，下雨會下焦糖。'],
+ ['襪子星','#8cc6ea','每個人都只有一隻襪子，另一隻都在洗衣機裡失蹤了。'],
+ ['螺絲星','#b9c0c8','螺絲釘吃到飽！我一口氣吃了 300 顆。'],
+ ['打嗝星','#9fd67b','大家用打嗝打招呼。我學會了：嗝～'],
+ ['倒立星','#f48aa8','走路要用頭，我現在頭還在暈。'],
+ ['慢吞吞星','#b79be8','一天有 100 個小時，蝸牛是賽跑冠軍。'],
+ ['獨眼星','#f3d54e','這是我老家！大家都只有一隻眼睛，眨眼要排隊。'],
+ ['泡泡星','#bfe0e6','房子都是泡泡做的，打個噴嚏整棟飛走。'],
+ ['數學星','#e9a36b','1 加 1 等於魚。我數學不好，所以回來了。'],
+ ['放屁星','#c9b28a','那裡的火箭靠放屁飛，好臭但是很快。']
+];
+const planetSvg=c=>`<svg viewBox="0 0 88 88"><circle cx="44" cy="44" r="40" fill="#1e2954"/><circle cx="20" cy="20" r="2" fill="#fff"/><circle cx="70" cy="16" r="2" fill="#fff"/><circle cx="72" cy="66" r="2" fill="#fff"/><circle cx="44" cy="46" r="22" fill="${c}" stroke="#1b1410" stroke-width="4"/><path d="M10 54 Q44 70 78 40" fill="none" stroke="#fff" stroke-width="4"/><circle cx="36" cy="40" r="5" fill="#1b1410" opacity=".25"/></svg>`;
+const pcHtml=p=>`<div class="pc">${planetSvg(p[1])}<div><b>${p[0]}</b><div>${p[2]}</div></div></div>`;
+function postcard(){
+ const left=PLANETS.filter(p=>!S.cards.includes(p[0])),p=rnd(left.length?left:PLANETS);
+ if(!S.cards.includes(p[0]))S.cards.push(p[0]);save();
+ $('pcT').textContent=`${S.name}去旅行，寄來一張明信片！`;$('pcBox').innerHTML=pcHtml(p);$('ov-card').classList.add('on');bars();
+}
+$('pcOk').onclick=()=>{$('ov-card').classList.remove('on');talk('我回來了！外太空好好玩，嗶')};
+$('mail').onclick=()=>{au();$('mailList').innerHTML=S.cards.length?PLANETS.filter(p=>S.cards.includes(p[0])).map(pcHtml).join(''):'<p>還沒有明信片。很久沒來看牠的時候，牠會跑去外太空旅行，回來帶明信片給你。</p>';$('ov-mail').classList.add('on')};
+$('mailOk').onclick=()=>$('ov-mail').classList.remove('on');
+$('mute').onclick=()=>{au();S.mute=!S.mute;save();bars();if(!S.mute)sfx.ding()};
+
+/* ---------- 家長設定（長按名牌 1.5 秒）---------- */
+let lp=0;
+$('plate').addEventListener('pointerdown',()=>{clearTimeout(lp);lp=setTimeout(parentQ,1500)});
+for(const ev of['pointerup','pointerleave','pointercancel'])$('plate').addEventListener(ev,()=>clearTimeout(lp));
+$('plate').addEventListener('contextmenu',e=>e.preventDefault());
+let ans=0;
+function parentQ(){
+ const a=12+Math.floor(Math.random()*30),b=3+Math.floor(Math.random()*7);ans=a*b;
+ $('parentBox').innerHTML=`<h2>大人設定</h2><p>請先算出：${a} × ${b} ＝ ？</p><input class="txt" id="pa" inputmode="numeric" autocomplete="off"><p id="perr" style="color:#e23d6d;min-height:1.4em;margin:6px 0"></p><div class="row"><button class="pill" id="pok">確定</button><button class="pill alt" id="pno">取消</button></div>`;
+ $('ov-parent').classList.add('on');
+ $('pok').onclick=()=>{if(+$('pa').value===ans)parentSet();else $('perr').textContent='答錯了喔'};
+ $('pno').onclick=()=>$('ov-parent').classList.remove('on');
+}
+let resetArm=false;
+function parentSet(){
+ resetArm=false;
+ const opt=(k,arr,u)=>arr.map(v=>`<button class="pill ${S.cfg[k]===v?'sel':'alt'}" data-k="${k}" data-v="${v}">${v} ${u}</button>`).join('');
+ $('parentBox').innerHTML=`<h2>大人設定</h2><p>每次可以玩</p><div class="row">${opt('play',[3,5,10,15],'分鐘')}</div><p>玩完要休息</p><div class="row">${opt('rest',[15,30,60,120],'分鐘')}</div><div class="row"><button class="pill alt" id="pfull">立刻充飽電</button><button class="pill red" id="preset">重新開始（回到蛋）</button></div><div class="row"><button class="pill" id="pclose">關閉</button></div>`;
+ for(const b of $('parentBox').querySelectorAll('[data-k]'))b.onclick=()=>{S.cfg[b.dataset.k]=+b.dataset.v;save();bars();parentSet()};
+ $('pfull').onclick=()=>{S.used=0;S.sessGrowth=0;if(S.restUntil){S.restUntil=now()-1;chargeUI()}save();bars();$('ov-parent').classList.remove('on')};
+ $('preset').onclick=()=>{if(!resetArm){resetArm=true;$('preset').textContent='確定？再按一次';return}wiping=true;try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
+ $('pclose').onclick=()=>$('ov-parent').classList.remove('on');
+}
+
+/* ---------- 開機 ---------- */
+function syncAway(){
+ const away=now()-S.lastSeen;
+ if(away<60000)return false;
+ if(S.stage>0)decay(away,true);
+ if(away>=S.cfg.rest*60000&&!S.restUntil){S.used=0;S.sessGrowth=0}
+ renderPoops();
+ return S.stage>0&&away>=12*3600000;
+}
+function boot(){
+ document.addEventListener('pointerdown',au,{capture:true});
+ const trip=syncAway();
+ if(S.stage===0){egg.hidden=false;petw.hidden=true;$('crack').setAttribute('stroke-dashoffset',Math.max(0,200-S.taps*25));setTimeout(()=>talk('點蛋蛋 8 下，讓牠孵出來！',4000),600)}
+ else{egg.hidden=true;petw.hidden=false;if(!S.name)$('ov-name').classList.add('on')}
+ if(S.restUntil){petw.classList.add('up');$('ov-charge').classList.add('on');chargeUI()}
+ else if(trip)setTimeout(postcard,700);
+ else if(S.stage>0)setTimeout(()=>{happyUntil=now()+2000;talk(rnd([`${S.name}在這裡！嗶嗶`,'你來啦！咕嚕比比','我等你好久了，嗶'])) },700);
+ idleT=12;renderPoops();bars();save();
+ setInterval(tick,1000);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else{if(syncAway()&&!S.restUntil)postcard();save();bars()}});
+ window.addEventListener('pagehide',save);
+}
+window.__chick={get S(){return S},save,A,tick,startCharge,postcard,syncAway,addPoop};
+boot();
+}
+</script>
+</body>
+</html>
